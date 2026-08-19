@@ -6,70 +6,24 @@ on:
       - master
 
 jobs:
-  flake8:
+  ruff:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./aoc
-
-    strategy:
-      matrix:
-        python-version:
-          - '3.14.1'
 
     steps:
       # https://github.com/actions/checkout/releases
       - name: Checkout ⬇️
         uses: actions/checkout@v6
 
-      # https://github.com/actions/setup-python/releases
-      - name: Set up Python ${{ matrix.python-version }} 🐍
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
+      # https://github.com/astral-sh/setup-uv/releases
+      - name: Set up uv 🚀
+        uses: astral-sh/setup-uv@v10.0.1
+
+      - name: Install dependencies ⚙️
+        run: uv sync
 
       - name: Environment Report 🔍
         run: |
-            echo Python Version ... $(python --version)
+            echo Python Version ... $(uv run python --version)
 
-      - name: Install dependencies ⚙️
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run flake8 🧪
-        run: make flake8
-
-  pylint:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./aoc
-
-    strategy:
-      matrix:
-        python-version:
-          - '3.14.1'
-
-    steps:
-      # https://github.com/actions/checkout/releases
-      - name: Checkout ⬇️
-        uses: actions/checkout@v6
-
-      # https://github.com/actions/setup-python/releases
-      - name: Set up Python ${{ matrix.python-version }} 🐍
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Environment Report 🔍
-        run: |
-            echo Python Version ... $(python --version)
-
-      - name: Install dependencies ⚙️
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run pylint 🧪
-        run: make pylint
+      - name: Run ruff 🧪
+        run: make lint

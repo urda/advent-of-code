@@ -6,42 +6,19 @@ https://adventofcode.com/
 
 ### Prerequisites
 
-**The following instructions are designed around a few tools. Make sure you have:**
+- [`uv`](https://docs.astral.sh/uv/)
 
-- `direnv`
-- `pyenv`
-- `pyenv-virtualenv`
-- `uv`
-
-Please make sure you have these available first.
+That is the whole list. `uv` manages the Python version, the virtual
+environment, and the dependencies from `pyproject.toml` and `uv.lock`.
 
 ### Configure the Environment
 
-Prepare the base python:
-
 ```bash
-pyenv install 3.14.1
+uv sync
 ```
 
-Create a python virtual environment:
-
-```bash
-pyenv virtualenv 3.14.1 advent
-```
-
-Switch to it after creation by leaving and returning to the directory. `direnv` should switch to and from `advent`.
-
-Go ahead and update `pip`:
-
-```bash
-uv pip install --upgrade pip
-```
-
-And install the development requirements:
-
-```bash
-uv pip install -r requirements-dev.txt
-```
+This installs the pinned Python, creates `.venv/`, and installs the
+development dependencies.
 
 ## Running the "project"
 
@@ -51,10 +28,23 @@ You can launch the `advent-of-code` project with:
 make run
 ```
 
+You can also jump straight to one day with a year and day pair:
+
+```bash
+uv run ./src/main.py 2025 7
+```
+
 ## Running the "utilities"
 
 You can launch the project utilities with:
 
 ```bash
 make utils
+```
+
+## Linting and Testing
+
+```bash
+make lint
+make test
 ```

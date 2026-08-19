@@ -1,0 +1,35 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Advent of Code solutions"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ipython==9.7.0",
+    "pytest==9.0.1",
+    "pytest-cov==7.0.0",
+    "ruff==0.16.3",
+]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "PL",  # pylint
+]
+ignore = [
+    # Puzzle solutions are full of literal puzzle values by nature.
+    "PLR2004",  # magic-value-comparison
+    # Complexity metrics stay off: puzzle solutions are done artifacts,
+    # and refactoring them to satisfy counters adds no value.
+    "PLR0911",  # too-many-return-statements
+    "PLR0912",  # too-many-branches
+    "PLR0913",  # too-many-arguments
+    "PLR0917",  # too-many-positional-arguments
+]
