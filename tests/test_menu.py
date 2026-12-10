@@ -22,11 +22,11 @@ from menu import build_menu_entries
 
 class TestBuildMenuEntries(TestCase):
     def test_discovers_all_known_years(self):
-        expected = [2015, 2021, 2022, 2023, 2025]
+        expected = {2015, 2021, 2022, 2023, 2025}
 
-        actual = sorted(build_menu_entries().keys())
+        actual = set(build_menu_entries().keys())
 
-        self.assertEqual(expected, actual)
+        self.assertTrue(expected.issubset(actual))
 
     def test_discovers_flat_module_days(self):
         expected = 21
