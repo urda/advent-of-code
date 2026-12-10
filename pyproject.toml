@@ -2,15 +2,15 @@
 name = "advent-of-code"
 version = "0.1.0"
 description = "Advent of Code solutions"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]
 dev = [
-    "ipython==9.7.0",
-    "pytest==9.0.1",
-    "pytest-cov==7.0.0",
-    "ruff==0.16.3",
+    "ipython==9.19.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
 ]
 
 [tool.ruff]
